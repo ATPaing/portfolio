@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+.DS_Store
+*.log
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+credentials.json
