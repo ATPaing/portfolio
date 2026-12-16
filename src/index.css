@@ -196,6 +196,22 @@ body {
   box-shadow: 0 12px 32px rgba(4, 9, 22, 0.45);
 }
 
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-radius: 9999px;
+  background: #8DDCFF;
+  pointer-events: none;
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Pointer radial glow + border brighten */
 .glass-card-glow {
   position: relative;
@@ -420,6 +436,9 @@ button:focus-visible {
   }
   .glass-card-glow:hover .glass-card-preview-img {
     transform: none !important;
+  }
+  .nav-pill {
+    transition: none !important;
   }
 }
 

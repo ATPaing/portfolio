@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AstronautIllustration } from './components/AstronautIllustration';
 import { CosmicBackdrop } from './components/CosmicBackdrop';
 import { downloadCv } from './downloadCv';
@@ -28,6 +28,11 @@ export default function App() {
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
   const copyTimerRef = useRef(null);
+  const navRef = useRef(null);
+  const pillRef = useRef(null);
+  const linkRefs = useRef(new Map());
+  const pillPlaced = useRef(false);
+  const navIntentRef = useRef(null);
 
   useEffect(() => {
     const mqMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,10 +44,17 @@ export default function App() {
       setViewportH(window.innerHeight);
     };
     window.addEventListener('resize', onResize, { passive: true });
+    const releaseNavIntent = () => {
+      navIntentRef.current = null;
+    };
+    window.addEventListener('wheel', releaseNavIntent, { passive: true });
+    window.addEventListener('touchmove', releaseNavIntent, { passive: true });
 
     return () => {
       mqMotion.removeEventListener('change', onMotionChange);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('wheel', releaseNavIntent);
+      window.removeEventListener('touchmove', releaseNavIntent);
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
     };
   }, []);
@@ -56,6 +68,16 @@ export default function App() {
           const y = window.scrollY;
           const vh = window.innerHeight || 900;
           setScrollY(y);
+          const intent = navIntentRef.current;
+          if (intent) {
+            const marker = document.getElementById(`snap-${intent}`);
+            const arrived = marker ? Math.abs(marker.getBoundingClientRect().top) < 12 : false;
+            if (arrived) navIntentRef.current = null;
+            else {
+              raf = 0;
+              return;
+            }
+          }
           if (y < vh * 0.5) setActiveSection('home');
           else if (y < vh * 1.5) setActiveSection('projects');
           else setActiveSection('contact');
@@ -80,6 +102,13 @@ export default function App() {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const intent = navIntentRef.current;
+        if (intent) {
+          const marker = document.getElementById(`snap-${intent}`);
+          const arrived = marker ? Math.abs(marker.getBoundingClientRect().top) < 12 : false;
+          if (arrived) navIntentRef.current = null;
+          else return;
+        }
         if (visible[0]) {
           const id = visible[0].target.getAttribute('data-section');
           if (id) setActiveSection(id);
@@ -93,6 +122,8 @@ export default function App() {
 
   const scrollToSection = useCallback(
     (id) => {
+      navIntentRef.current = reducedMotion ? null : id;
+      setActiveSection(id);
       const marker = document.getElementById(`snap-${id}`);
       if (marker) {
         marker.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
@@ -180,6 +211,44 @@ export default function App() {
     { id: 'contact', label: 'Contact' },
   ];
 
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+
+    const place = (animate) => {
+      const link = linkRefs.current.get(activeSection);
+      if (!link) return;
+      const x = link.offsetLeft;
+      const y = link.offsetTop;
+      const w = link.offsetWidth;
+      const h = link.offsetHeight;
+      const next = `${x},${y},${w},${h}`;
+      if (pill.dataset.box === next) return;
+
+      const motion = animate && !reducedMotion && pillPlaced.current;
+      if (motion) {
+        pill.style.transition = '';
+        void pill.offsetWidth;
+      } else {
+        pill.style.transition = 'none';
+      }
+      pill.style.width = `${w}px`;
+      pill.style.height = `${h}px`;
+      pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      pill.dataset.box = next;
+      pillPlaced.current = true;
+    };
+
+    place(true);
+    const observer = new ResizeObserver(() => place(false));
+    observer.observe(nav);
+    linkRefs.current.forEach((link) => {
+      if (link) observer.observe(link);
+    });
+    return () => observer.disconnect();
+  }, [activeSection, reducedMotion]);
+
   return (
     <div className="relative min-h-screen bg-navy text-dark-on-surface">
       <CosmicBackdrop reducedMotion={reducedMotion} />
@@ -188,23 +257,29 @@ export default function App() {
         className="fixed inset-x-0 top-0 z-[80] flex justify-center px-gutter-sm pt-[max(12px,env(safe-area-inset-top))] pb-3 pointer-events-none max-md:bg-[#080F20] md:top-[max(16px,env(safe-area-inset-top))] md:bg-transparent md:pb-0 md:pt-0"
       >
         <nav
+          ref={navRef}
           aria-label="Primary navigation"
-          className="glass-nav pointer-events-auto inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full"
+          className="glass-nav pointer-events-auto relative inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full"
         >
+          <span ref={pillRef} className="nav-pill" aria-hidden="true" />
           {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
+                ref={(el) => {
+                  if (el) linkRefs.current.set(item.id, el);
+                  else linkRefs.current.delete(item.id);
+                }}
                 href={`#${item.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center justify-center min-h-[44px] px-gutter-md sm:px-gutter-lg rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 ${
+                className={`relative z-[1] inline-flex items-center justify-center min-h-[44px] px-gutter-md sm:px-gutter-lg rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive
-                    ? 'bg-ice text-on-ice'
+                    ? 'text-on-ice'
                     : 'text-dark-on-surface-variant hover:text-dark-on-surface'
                 }`}
               >
