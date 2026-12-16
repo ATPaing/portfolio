@@ -346,7 +346,7 @@ export default function App() {
                 e.preventDefault();
                 scrollToSection('projects');
               }}
-              aria-label="Scroll to Selected projects"
+              aria-label="Scroll to Projects"
               className="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-ice hover:bg-dark-surface-container-high transition-colors duration-state-change"
             >
               <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
@@ -374,7 +374,7 @@ export default function App() {
           />
           <div className="relative z-10 max-w-6xl w-full mx-auto flex-1 min-h-0 flex flex-col justify-center gap-gutter-lg md:gap-gutter-xl">
             <h2 className="shrink-0 font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
-              Selected projects
+              Projects
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-xl items-stretch md:flex-1 md:min-h-0 md:grid-rows-[minmax(0,1fr)]">
