@@ -116,6 +116,27 @@ html {
   color: #F0F4FF;
   font-family: "Inter", sans-serif;
   scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Phones scroll in normal flow. No snap, and no scroll padding,
+   so a section starts at the top instead of leaving the previous
+   card sitting under the nav. */
+@media (max-width: 767px) {
+  html {
+    scroll-snap-type: none;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    overflow-x: clip;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .snap-stop {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
 }
 
 /* Desktop: one gesture lands on the next full-screen panel.

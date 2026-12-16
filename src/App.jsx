@@ -151,8 +151,7 @@ export default function App() {
         transformOrigin: 'center center',
       }
     : {
-        position: reducedMotion ? 'relative' : 'sticky',
-        top: reducedMotion ? undefined : 0,
+        position: 'relative',
         zIndex: 10,
       };
 
@@ -166,8 +165,7 @@ export default function App() {
         transformOrigin: 'center center',
       }
     : {
-        position: reducedMotion ? 'relative' : 'sticky',
-        top: reducedMotion ? undefined : 0,
+        position: 'relative',
         zIndex: 20,
       };
 
@@ -187,8 +185,7 @@ export default function App() {
       <CosmicBackdrop reducedMotion={reducedMotion} />
 
       <header
-        className="fixed top-gutter-lg left-0 right-0 flex justify-center px-gutter-md pointer-events-none"
-        style={{ zIndex: 50 }}
+        className="fixed inset-x-0 top-0 z-[80] flex justify-center px-gutter-sm pt-[max(12px,env(safe-area-inset-top))] pb-3 pointer-events-none max-md:bg-[#080F20] md:top-[max(16px,env(safe-area-inset-top))] md:bg-transparent md:pb-0 md:pt-0"
       >
         <nav
           aria-label="Primary navigation"
@@ -205,7 +202,7 @@ export default function App() {
                   scrollToSection(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center justify-center min-h-[44px] px-gutter-md sm:px-gutter-lg rounded-full font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-ice text-on-ice'
                     : 'text-dark-on-surface-variant hover:text-dark-on-surface'
@@ -267,7 +264,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex justify-center shrink-0 pt-gutter-sm">
+          <div className="hidden md:flex justify-center shrink-0 pt-gutter-sm">
             <a
               href="#projects"
               onClick={(e) => {
@@ -290,7 +287,7 @@ export default function App() {
           id="projects"
           data-section="projects"
           style={panel1Style}
-          className="fit-screen min-h-screen md:h-dvh md:max-h-dvh md:overflow-hidden w-full bg-navy/45 backdrop-blur-[16px] relative flex flex-col justify-between px-gutter-lg md:px-gutter-xl pt-[104px] md:pt-[84px] pb-gutter-md md:pb-3"
+          className="fit-screen min-h-screen md:h-dvh md:max-h-dvh md:overflow-hidden w-full bg-[#050914] md:bg-navy/45 md:backdrop-blur-[16px] relative flex flex-col justify-between px-gutter-lg md:px-gutter-xl pt-[104px] md:pt-[84px] pb-gutter-md md:pb-3"
         >
           <div
             aria-hidden="true"
@@ -305,7 +302,7 @@ export default function App() {
               Selected projects
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg md:gap-gutter-xl items-stretch md:flex-1 md:min-h-0 md:grid-rows-[minmax(0,1fr)]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md md:gap-gutter-xl items-stretch md:flex-1 md:min-h-0 md:grid-rows-[minmax(0,1fr)]">
               {PROJECTS.map((project) => (
                 <GlassProjectCard
                   key={project.id}
@@ -316,7 +313,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative z-10 flex justify-center shrink-0 pt-gutter-sm">
+          <div className="relative z-10 hidden md:flex justify-center shrink-0 pt-gutter-sm">
             <a
               href="#contact"
               onClick={(e) => {
@@ -358,7 +355,7 @@ export default function App() {
                   <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
                     <a
                       href={`mailto:${CONTACT_CONFIG.email}`}
-                      className="inline-flex items-center min-h-[44px] font-title text-title-lg text-ice hover:underline"
+                      className="inline-flex items-center min-h-[44px] min-w-0 font-title text-title-lg text-ice hover:underline break-all"
                     >
                       {CONTACT_CONFIG.email}
                     </a>
@@ -420,7 +417,7 @@ export default function App() {
             </div>
           </div>
 
-          <footer className="max-w-6xl w-full mx-auto shrink-0 pt-gutter-md border-t border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+          <footer className="max-w-6xl w-full mx-auto shrink-0 pt-gutter-md border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
             <p className="font-label text-label-sm text-dark-on-surface-variant">
               &copy; 2026 Aung Thet Paing
             </p>

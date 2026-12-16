@@ -32,7 +32,7 @@ export function ProjectLightboxModal({ project, onClose }) {
       onClick={onClose}
     >
       <div
-        className="glass-surface rounded-xl max-w-lg w-full p-gutter-md flex flex-col gap-gutter-sm shadow-2xl"
+        className="glass-surface rounded-xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-gutter-md">

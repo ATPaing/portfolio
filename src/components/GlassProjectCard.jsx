@@ -41,13 +41,13 @@ export function GlassProjectCard({ project, onPreviewClick }) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={cardAccentStyle}
-      className="glass-surface glass-card-glow rounded-xl p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm md:gap-gutter-md h-full min-h-0"
+      className="glass-surface glass-card-glow rounded-xl p-3 md:p-gutter-lg flex flex-col gap-2 md:gap-gutter-md h-full min-h-0"
     >
       <button
         type="button"
         onClick={() => onPreviewClick(project)}
         aria-label={`Inspect ${project.title} preview`}
-        className="relative z-10 block w-full text-left rounded-md overflow-hidden aspect-[16/10] md:aspect-auto md:flex-1 md:min-h-16 bg-dark-surface border border-dark-outline-variant cursor-zoom-in"
+        className="relative z-10 block w-full text-left rounded-md overflow-hidden aspect-[2/1] md:aspect-auto md:flex-1 md:min-h-16 bg-dark-surface border border-dark-outline-variant cursor-zoom-in"
       >
         {!imgError ? (
           <img
@@ -88,7 +88,7 @@ export function GlassProjectCard({ project, onPreviewClick }) {
       </div>
 
       <div className="relative z-10 shrink-0 flex flex-col gap-gutter-xs">
-        <h3 className="font-headline text-headline-md text-dark-on-surface">
+        <h3 className="font-headline text-title-lg md:text-headline-md text-dark-on-surface">
           {project.title}
         </h3>
         <p className="font-body text-body-md text-dark-on-surface-variant text-pretty line-clamp-2">
